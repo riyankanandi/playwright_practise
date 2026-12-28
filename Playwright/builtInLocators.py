@@ -1,0 +1,11 @@
+from playwright.sync_api import Page, expect
+#page.getByAltText()
+def test_verify_pwlocators(page:Page):
+     page.goto("https://demo.nopcommerce.com/") 
+     page.wait_for_timeout(5000)
+     logo=page.get_by_alt_text("nopCommerce demo store")
+     # expect(logo).to_be_visible()
+     # page.wait_for_timeout(50000)
+     testContent=page.get_by_text("Welcome to our store")
+     # expect(testContent).to_be_visible()
+      
