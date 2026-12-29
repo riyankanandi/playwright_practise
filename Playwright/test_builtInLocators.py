@@ -9,4 +9,7 @@ def test_verify_pwlocators(page:Page):
      # page.wait_for_timeout(50000)
      testContent=page.get_by_text("Welcome to our store")
      # expect(testContent).to_be_visible()
-      
+     page.goto(Constants.base_url)
+     expect(page.get_by_role("link", name="Images")).to_be_visible()
+
+
