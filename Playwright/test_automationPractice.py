@@ -12,7 +12,7 @@ def test_verify_pwlocators(playwright: Playwright):
     context = browser.new_context(no_viewport=True)
 
     page = context.new_page()
-    page.goto("https://automationexercise.com/products")
+    page.goto(Constants.page_url_automation)
 
     page.wait_for_timeout(Constants.mini_timeout)
 
@@ -22,7 +22,7 @@ def test_verify_pwlocators(playwright: Playwright):
 
     # Verify page heading using text
     testContent = page.get_by_text("All Products")
-    expect(testContent.first).to_be_visible()
+    expect(testContent.first).to_be_visible()   #.first .last .nth()(0 based)
 
     # Verify product search textbox using placeholder
     search = page.get_by_placeholder("Search Product").fill("Tshirt")
@@ -30,12 +30,13 @@ def test_verify_pwlocators(playwright: Playwright):
 
     searchButton = page.locator("#submit_search")
     expect(searchButton).to_be_visible()
-    page.wait_for_timeout(3000)
+    page.wait_for_timeout(Constants.mini_timeout)
     page.locator("#submit_search").click()
-    page.wait_for_timeout(3000)
-    productImage = page.locator('img[src="/get_product_picture/2"]')
-    productImage.scroll_into_view_if_needed()
-    productImage.hover()
-    page.wait_for_timeout(3000)
-    page.goto("")
+    page.wait_for_timeout(Constants.mini_timeout)
+
+
+    # productImage.scroll_into_view_if_needed()
+    # productImage.hover()
+    # page.wait_for_timeout(Constants.mini_timeout)
+   
     
